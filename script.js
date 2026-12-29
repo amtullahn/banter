@@ -185,7 +185,7 @@ function play() {
     card.append(
       createElement(
         "div",
-        "Claude couldn't write new setups, so this one is from the backup list.",
+        "Today's cues come from our prompt collection.",
         "mute"
       )
     );
