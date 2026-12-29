@@ -1,15 +1,320 @@
-:root{--bg:#faf6ef;--card:#fff;--ink:#231f1a;--mute:#6f675c;--accent:#b4471f;--line:#e6ddcd}
-@media (prefers-color-scheme:dark){:root{--bg:#191613;--card:#24201b;--ink:#f2ece1;--mute:#ada393;--accent:#ff8a5c;--line:#3a342b}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
-main{max-width:520px;margin:0 auto;padding:20px 16px 48px}
-h1{font:700 32px/1.1 Georgia,serif;margin:0 0 4px}
-.mute{color:var(--mute);font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
-.setup{font:20px/1.4 Georgia,serif;margin:8px 0 14px}
-textarea{width:100%;min-height:90px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
-button{font:600 16px system-ui,sans-serif;background:var(--accent);color:var(--bg);border:0;border-radius:10px;padding:12px 18px;margin-top:12px;width:100%}
-button.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-button:disabled{opacity:.5}
-label{display:block;margin:8px 0}
-ul{padding-left:20px}
+:root {
+  --page: #fff7e6;
+  --surface: #fff;
+  --ink: #1d2b3a;
+  --muted: #45566c;
+  --border: #718096;
+  --coral: #aa3b32;
+  --coral-highlight: #ffcfb3;
+  --coral-mid: #d8745b;
+  --coral-shadow: #87372e;
+  --teal: #006b72;
+  --sunshine: #f8cb55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 17px/1.5 "Nunito", system-ui, sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 32px) clamp(14px, 4vw, 24px)
+    calc(48px + env(safe-area-inset-bottom));
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--coral);
+  font: 400 32px/1.1 "Fascinate", system-ui, sans-serif;
+  letter-spacing: 0.18rem;
+  text-transform: uppercase;
+  text-shadow:
+    3px 3px 0 var(--coral-highlight),
+    6px 6px 0 var(--coral-mid),
+    9px 9px 0 var(--coral-shadow),
+    12px 12px 0 var(--coral-shadow);
+  animation: coral-shadow-pulse 1.2s ease-in infinite;
+}
+
+@keyframes coral-shadow-pulse {
+  0%,
+  100% {
+    text-shadow: none;
+  }
+
+  10% {
+    transform: translate(-3px, -3px);
+    text-shadow: 3px 3px 0 var(--coral-highlight);
+  }
+
+  20% {
+    transform: translate(-6px, -6px);
+    text-shadow:
+      3px 3px 0 var(--coral-highlight),
+      6px 6px 0 var(--coral-mid);
+  }
+
+  30% {
+    transform: translate(-9px, -9px);
+    text-shadow:
+      3px 3px 0 var(--coral-highlight),
+      6px 6px 0 var(--coral-mid),
+      9px 9px 0 var(--coral-shadow);
+  }
+
+  40%,
+  50% {
+    transform: translate(-12px, -12px);
+    text-shadow:
+      3px 3px 0 var(--coral-highlight),
+      6px 6px 0 var(--coral-mid),
+      9px 9px 0 var(--coral-shadow),
+      12px 12px 0 var(--coral-shadow);
+  }
+
+  60% {
+    text-shadow:
+      3px 3px 0 var(--coral-highlight),
+      6px 6px 0 var(--coral-mid),
+      9px 9px 0 var(--coral-shadow),
+      12px 12px 0 var(--coral-shadow);
+  }
+
+  70% {
+    text-shadow:
+      3px 3px 0 var(--coral-highlight),
+      6px 6px 0 var(--coral-mid),
+      9px 9px 0 var(--coral-shadow);
+  }
+
+  80% {
+    text-shadow:
+      3px 3px 0 var(--coral-highlight),
+      6px 6px 0 var(--coral-mid);
+  }
+
+  90% {
+    text-shadow: 3px 3px 0 var(--coral-highlight);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1 {
+    transform: none;
+    text-shadow:
+      3px 3px 0 var(--coral-highlight),
+      6px 6px 0 var(--coral-mid),
+      9px 9px 0 var(--coral-shadow),
+      12px 12px 0 var(--coral-shadow);
+    animation: none;
+  }
+}
+
+.how-to-play-button {
+  width: auto;
+  flex: none;
+  margin: 0;
+  padding: 9px 14px;
+  background: var(--teal);
+}
+
+.mute {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card {
+  margin-top: 16px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.setup {
+  margin: 8px 0 14px;
+  font: 20px/1.4 "Nunito", system-ui, sans-serif;
+}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--coral);
+  color: var(--surface);
+  font: 600 16px "Nunito", system-ui, sans-serif;
+  touch-action: manipulation;
+}
+
+button.alt {
+  border: 1px solid var(--coral);
+  background: transparent;
+  color: var(--coral);
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+button:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+textarea:focus-visible {
+  border-color: var(--teal);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--coral);
+}
+
+label {
+  display: block;
+  margin: 8px 0;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+::selection {
+  background: var(--sunshine);
+  color: var(--ink);
+}
+
+dialog.instructions {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 22px;
+  border: 2px solid var(--coral);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 20px/1.45 "Nunito", system-ui, sans-serif;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+}
+
+dialog.instructions::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.instructions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.instructions-heading h2 {
+  margin: 0;
+  color: var(--coral);
+  font: 400 26px/1.2 "Fascinate", system-ui, sans-serif;
+}
+
+.instructions-heading form {
+  margin: 0;
+}
+
+.instructions-close {
+  width: auto;
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 22px;
+}
+
+.instructions p {
+  margin: 14px 0;
+}
+
+.instructions li + li {
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  .titlebar {
+    gap: 8px;
+  }
+
+  h1 {
+    font-size: clamp(26px, 8vw, 32px);
+    letter-spacing: 0.12rem;
+  }
+
+  .how-to-play-button {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .setup {
+    font-size: 19px;
+  }
+
+  textarea {
+    min-height: 120px;
+    font-size: 16px;
+  }
+
+  dialog.instructions {
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 18px;
+  }
+}
+
+@media (min-width: 700px) {
+  main {
+    padding-top: 36px;
+  }
+
+  .setup {
+    font-size: 23px;
+  }
+
+  textarea {
+    min-height: 128px;
+  }
+}

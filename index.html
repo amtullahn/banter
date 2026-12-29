@@ -2,16 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Comeback Court</title>
-<meta name="claude:search" content="Comeback Court is a daily five-round wit practice game. Read a setup, type a quick comeback, and get scored on speed, length, surprise and kindness, with a suggested alternative and a streak counter.">
+<title>Banter</title>
+<meta name="claude:search" content="Banter is a daily five-round improv practice game. Read a setup, type a quick comeback, and get scored on speed, length, surprise and kindness, with a suggested alternative and a streak counter.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fascinate&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
-<h1>Comeback Court</h1>
-<div class="mute" id="meta">Five rounds a day. Be quick, short, surprising and kind.</div>
+<header class="titlebar">
+<h1>Banter</h1>
+<button class="how-to-play-button" id="how-to-play-button" type="button" aria-haspopup="dialog" aria-controls="how-to-play-dialog">How to play</button>
+</header>
+<div class="mute" id="meta">How to play: You get five rounds a day to respond with a witty comeback. To earn 4/4 points, respond quick (45 seconds), concise, out of the box while remaining kind.</div>
 <div id="app"></div>
+<dialog class="instructions" id="how-to-play-dialog" aria-labelledby="how-to-play-title">
+  <div class="instructions-heading">
+    <h2 id="how-to-play-title">How to play</h2>
+    <form method="dialog">
+      <button class="instructions-close" type="submit" aria-label="Close instructions">×</button>
+    </form>
+  </div>
+  <p>Play five rounds each day. New setups arrive tomorrow.</p>
+  <ul>
+    <li>Choose <strong>Reveal setup</strong> when you're ready. The 45-second clock starts then.</li>
+    <li>Write a comeback and send it. Aim for 20 words or fewer to earn the short point.</li>
+    <li>Earn one point each for being quick, short, surprising, and kind.</li>
+    <li>If automatic judging isn't available, score whether your comeback is surprising and kind yourself.</li>
+    <li>In round four, try to work in a callback to an earlier round.</li>
+  </ul>
+</dialog>
 </main>
 <script src="script.js"></script>
 </body>
