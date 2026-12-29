@@ -1,3 +1,4 @@
+// Backup setups, used only when Claude can't be reached.
 const POOL=[
 [
 "Tease",
@@ -100,12 +101,35 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.te
 const dayKey=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 const now=new Date(), today=dayKey(now);
 const dayNum=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
-let store={streak:0,last:null,best:0,day:null,rounds:[],started:null,draft:""};
+let store={streak:0,last:null,best:0,day:null,rounds:[],started:null,draft:"",prompts:null,seen:[]};
 try{Object.assign(store,JSON.parse(localStorage.getItem("comeback-court"))||{})}catch(e){}
-if(store.day!==today)Object.assign(store,{day:today,rounds:[],started:null,draft:""});
+if(store.day!==today)Object.assign(store,{day:today,rounds:[],started:null,draft:"",prompts:null});
 const save=()=>{try{localStorage.setItem("comeback-court",JSON.stringify(store))}catch(e){}};
 const sampleP=window.claude?.use?window.claude.use("sample").catch(()=>null):Promise.resolve(null);
-const prompt_=i=>POOL[i][1][dayNum%POOL[i][1].length];
+const prompt_=i=>store.prompts?.[i]||POOL[i][1][dayNum%POOL[i][1].length];
+
+// Ask Claude for a fresh set of five setups, one per round type.
+async function generatePrompts(){
+  const sample=await sampleP;
+  if(!sample)return false;
+  try{
+    const r=await sample.json(
+      "Write five new setups for a wit practice game, in this order: "+
+      "1) a playful tease, 2) an everyday mishap, 3) an odd question, "+
+      "4) an open question that invites a callback to an earlier answer, 5) a remark as the player is leaving.\n"+
+      "Each is one or two sentences, says where the player is and who is speaking, and is something that person would realistically say there. "+
+      "Use five different settings and relationships (friends, family, neighbors, strangers, dates, shops, hobbies, travel and so on), with at most one at work. Keep them kind.\n"+
+      "Do not repeat or closely resemble these: "+JSON.stringify(store.seen)+
+      '\nReply with only JSON: {"setups":["...","...","...","...","..."]}',
+      {cache:false});
+    const list=r?.setups;
+    if(!Array.isArray(list)||list.length!==5||!list.every(x=>typeof x==="string"&&x.trim()))return false;
+    store.prompts=list;
+    store.seen=store.seen.concat(list).slice(-50);
+    save();
+    return true;
+  }catch(e){return false}
+}
 const total=()=>store.rounds.reduce((s,r)=>s+r.points,0);
 function liveStreak(){const y=new Date(now);y.setDate(y.getDate()-1);return store.last===today||store.last===dayKey(y)?store.streak:0}
 function card(){const c=el("div",null,"card");$("app").replaceChildren(c);return c}
@@ -117,11 +141,18 @@ function home(){
   if(store.started)return play();
   const c=card();
   c.append(el("div","Round "+(i+1)+" of 5 · "+POOL[i][0],"mute"),el("p","The 45-second clock starts when you reveal the setup."),el("div","Streak: "+liveStreak()+" · Score today: "+total(),"mute"));
-  button(c,"Reveal setup",()=>{store.started=Date.now();save();play()});
+  button(c,"Reveal setup",async b=>{
+    if(!store.prompts){
+      b.disabled=true;b.textContent="Writing new setups…";
+      await generatePrompts();
+    }
+    store.started=Date.now();save();play();
+  });
 }
 function play(){
   const i=store.rounds.length,c=card();
   c.append(el("div","Round "+(i+1)+" of 5 · "+POOL[i][0],"mute"),el("p",prompt_(i),"setup"));
+  if(!store.prompts)c.append(el("div","Claude couldn't write new setups, so this one is from the backup list.","mute"));
   if(i===3&&store.rounds.length)c.append(el("div","Bonus challenge: work in something from an earlier round.","mute"));
   const t=el("textarea");t.value=store.draft;t.setAttribute("aria-label","Your comeback");t.placeholder="Your comeback";
   t.oninput=()=>{store.draft=t.value;save()};
