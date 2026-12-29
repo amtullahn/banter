@@ -1,12 +1,18 @@
-# think-fast
-An app to practice on the spot thinking
+# Banter
 
-## Run locally
+A daily five-round game for practicing witty, kind comebacks. Gemini generates
+fresh setups and judges answers; the bundled prompt collection is used when
+setup generation is unavailable.
 
-From the project directory, start a local web server:
+## Run locally with Gemini
 
-```sh
-python3 -m http.server 8000
-```
+Requires Node.js 20.6 or newer.
 
-Then open http://localhost:8000 in your browser. Keep the server running while you use the app. (Opening `index.html` directly won't load `pool.json`.)
+From the project directory, run:
+
+   ```sh
+   node --env-file=.env server.js
+   ```
+
+4. Open http://127.0.0.1:8000.
+
