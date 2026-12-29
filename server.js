@@ -3,8 +3,9 @@ const { readFile } = require("node:fs/promises");
 const path = require("node:path");
 
 const PORT = Number(process.env.PORT || 8000);
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-helium";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const GEMINI_TIMEOUT_MS = 15_000;
 const MAX_REQUEST_BYTES = 32 * 1024;
 const ROOT = __dirname;
 
@@ -92,7 +93,7 @@ async function readJson(request) {
   return value;
 }
 
-async function callGemini(prompt, schema) {
+async function callGemini(prompt, schema, retriesLeft = 2) {
   if (!GEMINI_API_KEY) {
     throw new HttpError(
       503,
@@ -115,13 +116,14 @@ async function callGemini(prompt, schema) {
           model: GEMINI_MODEL,
           input: prompt,
           store: false,
+          generation_config: { thinking_level: "minimal" },
           response_format: {
             type: "text",
             mime_type: "application/json",
             schema,
           },
         }),
-        signal: AbortSignal.timeout(60_000),
+        signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
       }
     );
   } catch (error) {
@@ -138,6 +140,12 @@ async function callGemini(prompt, schema) {
     result = await response.json();
   } catch (error) {
     throw new HttpError(502, "Gemini returned an unreadable response.");
+  }
+
+  // Free-tier models often return a quick 503 when busy; a short retry usually works.
+  if (response.status === 503 && retriesLeft > 0) {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    return callGemini(prompt, schema, retriesLeft - 1);
   }
 
   if (!response.ok) {
