@@ -140,6 +140,10 @@ h1 {
   font-size: 14px;
 }
 
+.privacy-note {
+  margin: 20px 0 0;
+}
+
 .card {
   margin-top: 16px;
   padding: clamp(16px, 3vw, 24px);

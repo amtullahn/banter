@@ -38,7 +38,10 @@ let store = {
 };
 
 try {
-  Object.assign(store, JSON.parse(localStorage.getItem("comeback-court")) || {});
+  // "comeback-court" is the game's old name; reading it keeps existing streaks.
+  const saved =
+    localStorage.getItem("banter") ?? localStorage.getItem("comeback-court");
+  Object.assign(store, JSON.parse(saved) || {});
 } catch (error) {}
 
 if (store.day !== today) {
@@ -53,7 +56,7 @@ if (store.day !== today) {
 
 function save() {
   try {
-    localStorage.setItem("comeback-court", JSON.stringify(store));
+    localStorage.setItem("banter", JSON.stringify(store));
   } catch (error) {}
 }
 
@@ -103,7 +106,7 @@ async function generatePrompts() {
     save();
     return true;
   } catch (error) {
-    console.error("Could not generate fresh setups; using the prompt collection.", error);
+    console.error("Could not generate fresh prompts; using the backup collection.", error);
     return false;
   }
 }
@@ -151,7 +154,7 @@ function home() {
       `Round ${roundIndex + 1} of ${ROUNDS_PER_DAY} · ${POOL[roundIndex][0]}`,
       "mute"
     ),
-    createElement("p", "The 45-second clock starts when you reveal the setup."),
+    createElement("p", "The 45-second clock starts when you reveal the prompt."),
     createElement(
       "div",
       `Streak: ${liveStreak()} · Score today: ${totalScore()}`,
@@ -159,10 +162,10 @@ function home() {
     )
   );
 
-  addButton(card, "Reveal setup", async (button) => {
+  addButton(card, "Reveal prompt", async (button) => {
     if (!store.prompts) {
       button.disabled = true;
-      button.textContent = "Writing new setups…";
+      button.textContent = "Writing new prompts…";
       await generatePrompts();
     }
 
@@ -189,7 +192,7 @@ function play() {
     card.append(
       createElement(
         "div",
-        "Today's cues come from our prompt collection.",
+        "Today's prompts come from our backup collection.",
         "mute"
       )
     );
@@ -377,9 +380,9 @@ function finish() {
       createElement("li", `${round.answer} (${round.points}/4)`)
     );
   });
-  card.append(scoreList, createElement("p", "New setups arrive tomorrow.", "mute"));
+  card.append(scoreList, createElement("p", "New prompts arrive tomorrow.", "mute"));
 
-  const shareText = `Comeback Court ${today}: ${totalScore()}/20, streak ${store.streak}`;
+  const shareText = `Banter ${today}: ${totalScore()}/20, streak ${store.streak}`;
   addButton(
     card,
     "Copy score",
