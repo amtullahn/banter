@@ -6,7 +6,7 @@ prompt generation is unavailable.
 
 **Play it live: https://banter-12d3.onrender.com/**
 
-The free host sleeps when nobody is playing, so the first load can take about a
+The host sleeps when nobody is playing, so the first load can take about a
 minute.
 
 ## Tech stack
